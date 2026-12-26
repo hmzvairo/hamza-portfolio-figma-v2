@@ -51,7 +51,11 @@ h2{font-size:clamp(34px,5.4vw,58px);font-weight:900;letter-spacing:-.02em;line-h
 .divider i{width:11px;height:11px;border-radius:3px;background:var(--wine);transform:scale(0);transition:transform .5s var(--spring)}
 .divider i:nth-child(even){background:var(--mist)}
 .divider.on i{transform:scale(1)}
-.rv{opacity:1}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--spring);transition-delay:var(--d,0s)}
+.js .rv.d1{--d:.08s}.js .rv.d2{--d:.16s}.js .rv.d3{--d:.24s}
+.js .rv.on{opacity:1;transform:none}
+.js .rv.settled{transition-delay:0s}
+.js .svc.settled{transition-delay:0s,0s,0s}
 /* Pixel Square portal reveal: canvas squares dissolve over the element.
    Content stays visible without JS / with reduced motion; the canvas is
    only added by script while a reveal is actually animating. */
@@ -163,7 +167,7 @@ h1 .ln:nth-child(3)>span{transition-delay:.2s;background:linear-gradient(95deg,#
 .work-note{margin-top:26px;display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(228,228,236,.66)}
 @media(max-width:900px){.work-grid{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto}}
 .svc-grid{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.svc{padding:30px 28px;transition:transform .45s var(--spring),border-color .3s}
+.svc{padding:30px 28px;transition:opacity .8s var(--ease),transform .45s var(--spring),border-color .3s;transition-delay:var(--d,0s),var(--d,0s),0s}
 @media(hover:hover){.svc:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.42)}}
 .svc .num{font-size:13px;font-weight:800;letter-spacing:.2em;color:#e58ab2}
 .svc h3{margin-top:16px;font-size:25px;font-weight:800;color:#fff;line-height:1.15}
@@ -191,7 +195,7 @@ footer{padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bott
 .tag-reels{display:block}.foot-reels{display:block}.hero-reels{display:block}
 .hero-reels .beatbars{bottom:118px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,h1 .ln>span{opacity:1;transform:none}.divider i{transform:scale(1)}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.js .rv,h1 .ln>span{opacity:1;transform:none}.divider i{transform:scale(1)}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -379,6 +383,7 @@ footer{padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bott
 (function(){
 "use strict";
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.add("js");
 requestAnimationFrame(function(){document.body.classList.add("loaded");});
 document.querySelectorAll(".divider").forEach(function(d){
   for(var i=0;i<14;i++){var s=document.createElement("i");s.style.transitionDelay=(i*45)+"ms";d.appendChild(s);}
@@ -399,9 +404,12 @@ function splitWords(el){
 }
 var heroWords=splitWords(document.getElementById("heroCap"));
 var revealIO=new IntersectionObserver(function(es){
-  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");revealIO.unobserve(e.target);}});
-},{threshold:.15,rootMargin:"0px 0px 14% 0px"});
-document.querySelectorAll(".divider").forEach(function(el){revealIO.observe(el);});
+  es.forEach(function(e){if(e.isIntersecting){
+    e.target.classList.add("on");revealIO.unobserve(e.target);
+    if(e.target.classList.contains("rv"))setTimeout(function(){e.target.classList.add("settled");},1250);
+  }});
+},{threshold:.12,rootMargin:"0px 0px 10% 0px"});
+document.querySelectorAll(".divider,.rv").forEach(function(el){revealIO.observe(el);});
 
 var heroPhone=document.getElementById("heroPhone"),heroTimer=null,heroIdx=0;
 function heroTick(){
@@ -483,7 +491,7 @@ function pxDrawParticles(ctx,parts,dt,mask){
   }
   ctx.globalAlpha=1;
 }
-var pxActive=0,pxQueue=[];
+var pxActive=0;
 function pxReveal(el,opts){
   opts=opts||{};
   if(reduced||!el)return;
@@ -540,7 +548,6 @@ function pxReveal(el,opts){
     if(done)return;done=true;pxActive--;
     if(cover.parentNode)cover.parentNode.removeChild(cover);
     if(pcanvas&&pcanvas.parentNode)pcanvas.parentNode.removeChild(pcanvas);
-    var next=pxQueue.shift();if(next)next();
   }
   function frame(now){
     if(done)return;
@@ -585,28 +592,70 @@ function pxReveal(el,opts){
   requestAnimationFrame(frame);
   setTimeout(finish,dur+delay+900);
 }
-function pxQueueReveal(el,opts){
-  if(pxActive>=(pxMobile?6:10))pxQueue.push(function(){pxReveal(el,opts);});
-  else pxReveal(el,opts);
+/* Signature moment 2 (the only other one): a pixel snake — a glitchy
+   mosaic line with a soft glow that traces the border of the first work
+   frame once, horizontally around the perimeter. Smaller squares than
+   the hero, no burst, no dissolve: a different shape, place and motion. */
+function pxSnake(el){
+  if(reduced||!el)return;
+  var rect=el.getBoundingClientRect(),w=rect.width,h=rect.height;
+  if(w<40||h<40)return;
+  el.classList.add("px-host");
+  var pad=26,padX=pxPadX(rect,pad);
+  var c=pxCanvas(el,padX,pad,false),ctx=pxSize(c,w,h,padX,pad);
+  var r=28,pts=[],step=7;
+  function line(x1,y1,x2,y2){var d=Math.hypot(x2-x1,y2-y1),n=Math.max(1,Math.round(d/step));
+    for(var i=0;i<n;i++)pts.push([x1+(x2-x1)*i/n,y1+(y2-y1)*i/n]);}
+  function arc(cx,cy,a1,a2){var n=Math.max(2,Math.round(Math.abs(a2-a1)*r/step));
+    for(var i=0;i<n;i++){var a=a1+(a2-a1)*i/n;pts.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);}}
+  line(r,0,w-r,0);arc(w-r,r,-Math.PI/2,0);line(w,r,w,h-r);arc(w-r,h-r,0,Math.PI/2);
+  line(w-r,h,r,h);arc(r,h-r,Math.PI/2,Math.PI);line(0,h-r,0,r);arc(r,r,Math.PI,Math.PI*1.5);
+  var N=pts.length,seed=[];
+  for(var i=0;i<N;i++){var v=Math.sin(i*127.1)*43758.5453;seed.push(v-Math.floor(v));}
+  var dur=1900,tail=Math.round(N*.34),start=performance.now(),done=false;
+  function fin(){if(done)return;done=true;if(c.parentNode)c.parentNode.removeChild(c);}
+  function fr(now){
+    if(done)return;
+    var p=(now-start)/dur;
+    ctx.clearRect(-padX,-pad,w+padX*2,h+pad*2);
+    if(p>=1.18){fin();return;}
+    var head=Math.min(p,1)*N;
+    for(var k=0;k<tail;k++){
+      var idx=Math.floor(head)-k;
+      if(idx<0||idx>=N)continue;
+      var f=1-k/tail,sd=seed[idx];
+      if(sd>.93&&k>4)continue; /* mosaic gaps in the tail */
+      var jx=(sd-.5)*5,jy=(seed[(idx*7)%N]-.5)*5;
+      var s=(pxMobile?6.5:8)*(0.55+0.65*f)*(sd>.8?1.35:1);
+      var col=k<3?PX.spark:(sd>.75?PX.glow[3]:PX.glow[1+(idx%2)]);
+      ctx.globalAlpha=.16*f;ctx.fillStyle=col;
+      ctx.fillRect(pts[idx][0]+jx-s,pts[idx][1]+jy-s,s*2,s*2);
+      ctx.globalAlpha=Math.min(1,f*1.15);
+      ctx.fillRect(pts[idx][0]+jx-s/2,pts[idx][1]+jy-s/2,s,s);
+    }
+    ctx.globalAlpha=1;
+    requestAnimationFrame(fr);
+  }
+  requestAnimationFrame(fr);
+  setTimeout(fin,dur+700);
 }
 if(!reduced){
-  /* Hero: headline + phone assemble from hero centre; burst particles
-     live on a layer behind the content so they never cover it. */
+  /* Signature moment 1: hero assembles once on load, radial portal from
+     the phone. Everything below enters with the smooth spring reveal. */
   pxReveal(document.querySelector(".hero"),
-    {dur:1080,oy:.42,under:true,block:pxMobile?18:20});
-  var pxIO=new IntersectionObserver(function(es){
+    {dur:1080,ox:pxMobile?.5:.72,oy:pxMobile?.66:.46,under:true,block:pxMobile?18:22});
+  var snakeIO=new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(!e.isIntersecting)return;
-      pxIO.unobserve(e.target);
-      var cl=e.target.classList;
-      var d=cl.contains("d3")?240:cl.contains("d2")?160:cl.contains("d1")?80:0;
-      var big=cl.contains("work-card")||cl.contains("compare")||cl.contains("cta");
-      pxQueueReveal(e.target,{dur:big?900:760,delay:d});
+      snakeIO.disconnect();
+      setTimeout(function(){pxSnake(e.target);},350);
     });
-  },{threshold:.06,rootMargin:"0px 0px 70px 0px"});
-  document.querySelectorAll(".below .rv").forEach(function(el){pxIO.observe(el);});
+  },{threshold:.35});
+  var firstFrame=document.querySelector('[data-demo="reels"]');
+  if(firstFrame)snakeIO.observe(firstFrame);
 }
-/* Small bursts: work-frame tap/play, slider handle, CTA hover/press. */
+/* Micro-accents only where the user acts: sparse debris while dragging
+   the slider handle, one small burst on CTA press. Nothing else. */
 var pxBursts=0;
 function pxBurst(host,x,y,count,power){
   if(reduced||!host||pxBursts>=4)return;
@@ -636,45 +685,19 @@ function pxBurst(host,x,y,count,power){
   requestAnimationFrame(fr);
   setTimeout(fin,1100);
 }
-document.querySelectorAll("[data-demo]").forEach(function(card){
-  card.querySelector(".tapzone").addEventListener("click",function(e){
-    var r=card.getBoundingClientRect();
-    var willPlay=!card.classList.contains("playing");
-    pxBurst(card,e.clientX-r.left,e.clientY-r.top,
-      willPlay?(pxMobile?18:26):10,willPlay?1:.7);
-  });
-});
 var pxSlideAt=0;
-stage.addEventListener("pointerdown",function(e){
-  var r=stage.getBoundingClientRect();
-  pxBurst(stage,e.clientX-r.left,r.height/2,pxMobile?12:18,.85);
-});
-stage.addEventListener("pointermove",function(){
+stage.addEventListener("pointermove",function(e){
   if(!dragging)return;
   var now=performance.now();
-  if(now-pxSlideAt<190)return;
+  if(now-pxSlideAt<280)return;
   pxSlideAt=now;
   var r=stage.getBoundingClientRect();
-  pxBurst(stage,(pos/100)*r.width,r.height/2,6,.6);
+  pxBurst(stage,(pos/100)*r.width,r.height/2,3,.45);
 },{passive:true});
-stage.addEventListener("keydown",function(e){
-  if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
-  var r=stage.getBoundingClientRect();
-  pxBurst(stage,(pos/100)*r.width,r.height/2,8,.65);
-});
 document.querySelectorAll(".pill").forEach(function(pill){
-  var hoverAt=0;
-  pill.addEventListener("pointerenter",function(e){
-    if(!window.matchMedia("(hover:hover)").matches)return;
-    var now=performance.now();
-    if(now-hoverAt<650)return;
-    hoverAt=now;
-    var r=pill.getBoundingClientRect();
-    pxBurst(pill,e.clientX-r.left,e.clientY-r.top,12,.7);
-  });
   pill.addEventListener("pointerdown",function(e){
     var r=pill.getBoundingClientRect();
-    pxBurst(pill,e.clientX-r.left,e.clientY-r.top,pxMobile?16:24,1);
+    pxBurst(pill,e.clientX-r.left,e.clientY-r.top,pxMobile?10:14,.8);
   });
 });
 
