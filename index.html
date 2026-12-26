@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Hamza — Video Editor & Motion Designer · UI v2</title>
+<meta name="description" content="Hamza — Video Editor & Motion Designer. Reels for brands and clinics. STOP THE SCROLL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0C0C14;--plum:#44142C;--wine:#642444;--mist:#E4E4EC;--glass:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.04) 55%,rgba(100,36,68,.14));--stroke:rgba(255,255,255,.22);--r:28px;--sec:96px;--spring:cubic-bezier(.22,1.36,.36,1);--ease:cubic-bezier(.22,1,.36,1);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--mist);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.ar{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+::selection{background:var(--wine);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(58vw 44vw at 88% -6%,rgba(100,36,68,.55),transparent 62%),radial-gradient(50vw 40vw at -12% 34%,rgba(68,20,44,.6),transparent 64%),radial-gradient(46vw 36vw at 108% 78%,rgba(68,20,44,.45),transparent 62%),var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:var(--sec) 0 0}
+
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,rgba(12,12,20,.94),rgba(12,12,20,.8));border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:12px 20px;max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff;min-height:40px}
+.logo .ha{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,var(--wine),var(--plum));border:1.5px solid var(--stroke);font-size:19px}
+.pixels{display:inline-flex;gap:4px}
+.pixels i{width:9px;height:9px;border-radius:2.5px;background:var(--mist)}
+.pixels i:nth-child(odd){background:var(--wine)}
+.pixels i:nth-child(3){background:#fff}
+.topnav{margin-left:auto;display:flex;align-items:center;gap:6px}
+.topnav a{padding:10px 12px;border-radius:999px;font-size:14px;font-weight:600;color:rgba(228,228,236,.78);min-height:40px;display:inline-flex;align-items:center}
+.topnav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--stroke);background:rgba(255,255,255,.06);font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--mist);white-space:nowrap}
+.badge i{width:7px;height:7px;border-radius:2px;background:var(--wine);border:1px solid rgba(255,255,255,.5)}
+@media(max-width:720px){.topnav a:not(.cta-mini){display:none}.topbar .badge{display:none}}
+.glass{background:var(--glass);border:1.5px solid var(--stroke);border-radius:var(--r)}
+@media(min-width:900px) and (hover:hover){.glass{backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25)}}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;background:linear-gradient(140deg,#8a3560,var(--wine) 55%,var(--plum));border:1.5px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:16px;box-shadow:0 14px 34px rgba(68,20,44,.55);transition:transform .35s var(--spring);min-height:54px}
+.pill:hover{transform:translateY(-2px) scale(1.02)}
+.pill:active{transform:scale(.97)}
+.pill .arr{transition:transform .35s var(--spring)}
+.pill:hover .arr{transform:translateX(4px)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;border:1px solid var(--stroke);background:rgba(255,255,255,.06);font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--mist)}
+.kicker{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(228,228,236,.62)}
+h2{font-size:clamp(34px,5.4vw,58px);font-weight:900;letter-spacing:-.02em;line-height:1.04;color:#fff;margin-top:14px}
+.lede{margin-top:16px;font-size:17px;line-height:1.65;color:rgba(228,228,236,.78);max-width:620px}
+.divider{display:flex;gap:5px;margin-top:var(--sec)}
+.divider i{width:11px;height:11px;border-radius:3px;background:var(--wine);transform:scale(0);transition:transform .5s var(--spring)}
+.divider i:nth-child(even){background:var(--mist)}
+.divider.on i{transform:scale(1)}
+.rv{opacity:1}
+@supports (animation-timeline:view()){
+.rv{animation:rvIn .85s var(--spring) both;animation-timeline:view();animation-range:entry 0% entry 52%}
+.rv.d1{animation-range:entry 6% entry 58%}
+.rv.d2{animation-range:entry 12% entry 64%}
+.rv.d3{animation-range:entry 18% entry 70%}
+}
+@keyframes rvIn{from{opacity:.55;transform:translateY(36px) scale(.988)}to{opacity:1;transform:none}}
+.hero{padding-top:56px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
+h1{font-size:clamp(64px,11.5vw,148px);font-weight:900;line-height:.94;letter-spacing:-.03em;color:#fff;text-transform:uppercase}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+h1 .ln>span{display:block;transform:translateY(112%);transition:transform .95s var(--spring)}
+body.loaded h1 .ln>span{transform:none}
+h1 .ln:nth-child(2)>span{transition-delay:.1s;color:transparent;-webkit-text-stroke:2.5px var(--mist)}
+h1 .ln:nth-child(3)>span{transition-delay:.2s;background:linear-gradient(95deg,#fff 20%,#c96a96 75%,var(--wine));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin-top:26px;font-size:clamp(17px,2.2vw,21px);line-height:1.55;color:rgba(228,228,236,.85);max-width:520px}
+.hero-sub b{color:#fff}
+.hero-cta{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.hero-note{font-size:13.5px;color:rgba(228,228,236,.65);padding:12px 4px;min-height:40px;display:inline-flex;align-items:center}
+.hero-phone-wrap{position:relative;justify-self:center;width:min(320px,82vw)}
+.hero-chip{position:absolute;left:-28px;bottom:-18px;z-index:3}
+.hero-badge{position:absolute;right:-16px;top:26px;z-index:3;transform:rotate(3deg)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:52px}.hero{padding-top:38px}.hero-chip{left:2px}.hero-badge{right:6px;top:-18px}}
+.phone{position:relative;border-radius:38px;padding:11px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 45%,rgba(100,36,68,.25));border:1.5px solid var(--stroke);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.screen{position:relative;border-radius:29px;overflow:hidden;aspect-ratio:9/16;background:linear-gradient(165deg,#571c3a,var(--plum) 55%,#2a0c1d)}
+.blob{position:absolute;width:78%;aspect-ratio:1;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:radial-gradient(circle at 32% 30%,#b04a7c,var(--wine) 58%,rgba(100,36,68,0) 78%);top:6%;right:-18%;opacity:.9;will-change:transform}
+.playing .blob,.hero-phone-wrap.live .blob{animation:blobFloat 7s ease-in-out infinite alternate}
+@keyframes blobFloat{from{transform:translate3d(0,0,0) rotate(0) scale(1)}to{transform:translate3d(-14px,22px,0) rotate(14deg) scale(1.09)}}
+.screen-tag{position:absolute;top:16px;left:16px;z-index:4;font-size:11px;font-weight:800;letter-spacing:.18em;padding:7px 11px;border-radius:999px;background:rgba(12,12,20,.55);border:1px solid rgba(255,255,255,.28);color:#fff}
+.tc{position:absolute;top:16px;right:16px;z-index:4;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;padding:7px 10px;border-radius:9px;background:rgba(12,12,20,.55);border:1px solid rgba(255,255,255,.22);color:#fff}
+.screen-foot{position:absolute;left:18px;right:18px;bottom:18px;z-index:4;pointer-events:none}
+.screen-foot .lbl{font-size:21px;font-weight:800;color:#fff;line-height:1.15}
+.screen-foot .sub{margin-top:5px;font-size:13.5px;color:rgba(228,228,236,.82)}
+.progress{height:5px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:14px;overflow:hidden}
+.progress i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#e58ab2,#fff);transform-origin:left;transform:scaleX(0)}
+.playbtn{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:5;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5);transition:transform .35s var(--spring),opacity .3s var(--ease);pointer-events:none}
+.playbtn svg{width:24px;height:24px;fill:#fff}
+.playing .playbtn{opacity:0;transform:translate(-50%,-50%) scale(.8)}
+.pause-hint{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:5;width:66px;height:66px;border-radius:50%;display:none;place-items:center;background:rgba(12,12,20,.45);border:1.5px solid rgba(255,255,255,.5);opacity:0;transition:opacity .25s;pointer-events:none}
+.pause-hint svg{width:22px;height:22px;fill:#fff}
+.playing .pause-hint{display:grid}
+@media(hover:hover){.playing .screen:hover .pause-hint{opacity:1}}
+.tapzone{position:absolute;inset:0;z-index:6;width:100%;height:100%}
+.cut-word{position:absolute;left:0;right:0;top:32%;z-index:2;text-align:center;font-size:clamp(40px,9vw,54px);font-weight:900;color:#fff;opacity:0;transform:scale(.82);pointer-events:none}
+.cut-word small{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:rgba(228,228,236,.8);margin-top:8px}
+.cut-word.show{opacity:1;transform:scale(1);transition:opacity .12s var(--ease),transform .38s var(--spring)}
+.beatbars{position:absolute;left:22px;right:22px;bottom:122px;z-index:2;display:flex;align-items:flex-end;gap:5px;height:44px;pointer-events:none}
+.beatbars i{flex:1;border-radius:4px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.35));height:22%;transition:height .14s var(--ease)}
+.flash{position:absolute;inset:0;z-index:1;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:flashA .22s var(--ease)}
+@keyframes flashA{0%{opacity:.5}100%{opacity:0}}
+.cap-stage{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;padding:21% 24px 70px;text-align:center;pointer-events:none}
+.cap-face{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#e8b7cd,#a34a74 62%,var(--wine));border:2px solid rgba(255,255,255,.55);display:grid;place-items:center;font-size:42px;color:#fff;font-weight:700}
+.cap-line{direction:rtl;font-size:clamp(24px,6.4vw,31px);font-weight:700;line-height:1.55;color:rgba(255,255,255,.42)}
+.cap-line .w{transition:color .18s var(--ease);border-radius:8px;padding:0 3px}
+.cap-line .w.hot{color:#fff;text-shadow:0 0 22px rgba(229,138,178,.95)}
+.cap-line .w.done{color:rgba(255,255,255,.92)}
+.grade-stage{position:absolute;inset:0;z-index:1;--wipe:50%}
+.grade-img{position:absolute;inset:0}
+.grade-img .sun{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;top:15%;left:27%}
+.grade-img .hill{position:absolute;left:-20%;right:-20%;bottom:-10%;height:54%;border-radius:50% 50% 0 0}
+.grade-img.raw{background:linear-gradient(180deg,#4a4550,#35313b 60%,#26232c)}
+.grade-img.raw .sun{background:#8d8794}
+.grade-img.raw .hill{background:#3b3742}
+.grade-img.graded{background:linear-gradient(180deg,#8a3560,var(--plum) 58%,#1d0714)}
+.grade-img.graded .sun{background:radial-gradient(circle at 36% 32%,#ffd9e8,#e58ab2 60%,#b04a7c)}
+.grade-img.graded .hill{background:linear-gradient(180deg,var(--wine),#2a0c1d)}
+.grade-top{clip-path:inset(0 0 0 var(--wipe))}
+.grade-line{position:absolute;top:0;bottom:0;left:var(--wipe);width:2.5px;background:#fff;z-index:3;transform:translateX(-50%)}
+.grade-line::after{content:"";position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:rgba(12,12,20,.6);border:1.5px solid #fff}
+.grade-lbl{position:absolute;top:60px;z-index:3;font-size:11px;font-weight:800;letter-spacing:.2em;color:#fff;padding:6px 10px;border-radius:8px;background:rgba(12,12,20,.5)}
+.sliders{position:absolute;left:20px;right:20px;bottom:122px;z-index:3;display:grid;gap:11px;pointer-events:none}
+.sliders .row{display:flex;align-items:center;gap:11px;font-size:11px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.88)}
+.sliders .track{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.25);position:relative}
+.sliders .fill{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,#e58ab2,#fff);transform-origin:left}
+.sliders .knob{position:absolute;top:50%;width:15px;height:15px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.compare{margin-top:44px;padding:14px;border-radius:34px}
+.compare-stage{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/8.2;touch-action:pan-y;user-select:none;-webkit-user-select:none;--pos:52%}
+.compare-stage:focus-visible{outline:2px solid #e58ab2;outline-offset:3px}
+@media(max-width:720px){.compare-stage{aspect-ratio:4/4.6}}
+.cmp-layer{position:absolute;inset:0}
+.cmp-raw{background:linear-gradient(160deg,#3c3942,#2b2831 60%,#201d25)}
+.cmp-cut{background:linear-gradient(155deg,#7c2d55,var(--plum) 55%,#20081a);clip-path:inset(0 0 0 var(--pos))}
+.cmp-tag{position:absolute;top:20px;font-size:11.5px;font-weight:800;letter-spacing:.2em;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff;background:rgba(12,12,20,.45)}
+.cmp-raw .cmp-tag{left:20px}.cmp-cut .cmp-tag{right:20px}
+.cmp-big{position:absolute;left:26px;bottom:78px;font-size:clamp(30px,6vw,58px);font-weight:900;line-height:1.02;letter-spacing:-.02em}
+.cmp-raw .cmp-big{color:#97909f}
+.cmp-cut .cmp-big{color:#fff;left:auto;right:26px;text-align:right}
+.cmp-cap{position:absolute;bottom:32px;font-size:15px;font-weight:600}
+.cmp-raw .cmp-cap{left:26px;color:#8d8794}
+.cmp-cut .cmp-cap{right:26px;color:#f3c4da;text-align:right}
+.cmp-wave{position:absolute;left:26px;right:26px;top:78px;display:flex;align-items:flex-end;gap:4px;height:40px;opacity:.85}
+.cmp-wave i{flex:1;border-radius:3px}
+.cmp-raw .cmp-wave i{background:#57525f}
+.cmp-cut .cmp-wave i{background:linear-gradient(180deg,#fff,rgba(229,138,178,.5))}
+.cmp-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#fff;z-index:5;transform:translateX(-50%);pointer-events:none}
+.cmp-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(12,12,20,.62);border:2px solid #fff;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+.compare-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 10px 6px;font-size:14px;color:rgba(228,228,236,.72)}
+.compare-foot b{color:#fff}
+.work-grid{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.work-card{padding:22px 22px 26px}
+.work-card .phone{width:min(258px,78vw);margin:0 auto}
+.work-card h3{margin-top:24px;font-size:22px;font-weight:800;color:#fff}
+.work-card p{margin-top:8px;font-size:15px;line-height:1.6;color:rgba(228,228,236,.74)}
+.work-card .ar-line{margin-top:10px;font-size:15px;color:#e9a8c6;font-weight:600}
+.work-note{margin-top:26px;display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(228,228,236,.66)}
+@media(max-width:900px){.work-grid{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto}}
+.svc-grid{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{padding:30px 28px;transition:transform .45s var(--spring),border-color .3s}
+@media(hover:hover){.svc:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.42)}}
+.svc .num{font-size:13px;font-weight:800;letter-spacing:.2em;color:#e58ab2}
+.svc h3{margin-top:16px;font-size:25px;font-weight:800;color:#fff;line-height:1.15}
+.svc .ar-line{margin-top:8px;font-size:16.5px;font-weight:600;color:#e9a8c6}
+.svc p{margin-top:14px;font-size:15.5px;line-height:1.65;color:rgba(228,228,236,.76)}
+.svc .pixels{margin-top:22px}
+@media(max-width:900px){.svc-grid{grid-template-columns:1fr}}
+.steps{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{padding:26px 24px}
+.step .n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:18px;color:#fff;background:linear-gradient(145deg,var(--wine),var(--plum));border:1.5px solid var(--stroke)}
+.step h3{margin-top:18px;font-size:19px;font-weight:800;color:#fff}
+.step .ar-line{margin-top:6px;font-size:15px;font-weight:600;color:#e9a8c6}
+.step p{margin-top:10px;font-size:14.5px;line-height:1.6;color:rgba(228,228,236,.72)}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.cta{margin-top:var(--sec);padding:clamp(38px,6vw,72px);border-radius:36px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(155deg,rgba(138,53,96,.5),rgba(68,20,44,.55) 55%,rgba(12,12,20,.35));border:1.5px solid var(--stroke)}
+.cta h2{margin-top:0}
+.cta .ar-big{margin:22px auto 0;max-width:640px;font-size:clamp(18px,2.6vw,23px);line-height:1.85;color:rgba(255,255,255,.92)}
+.cta .pill{margin-top:34px}
+.cta .pixels{margin-top:34px;justify-content:center;display:flex}
+footer{padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;font-size:13.5px;color:rgba(228,228,236,.58)}
+.tag-reels,.hero-reels,.foot-reels{display:none}
+@media(max-width:900px){
+.tag-cap,.foot-cap,#heroPhone .cap-stage{display:none}
+.tag-reels{display:block}.foot-reels{display:block}.hero-reels{display:block}
+.hero-reels .beatbars{bottom:118px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,h1 .ln>span{opacity:1;transform:none}.divider i{transform:scale(1)}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+<a class="logo" href="#top" aria-label="Hamza — home"><span class="ha ar">ح</span>Hamza <span class="pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a>
+<nav class="topnav" aria-label="Sections">
+<a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a>
+<span class="badge"><i></i>UI v2 · Designed in Figma</span>
+<a class="cta-mini" href="https://docs.google.com/forms/d/e/1FAIpQLSctmMNP6kwrzu62RmZaN3POh_z0dvjQhfgfPcXHbsaY2eEPhQ/viewform" target="_blank" rel="noopener" style="color:#fff;background:rgba(100,36,68,.65);border:1px solid var(--stroke)">Start a project</a>
+</nav></div></header>
+
+<main class="wrap" id="top">
+<section class="hero">
+<div class="hero-grid">
+<div>
+<div class="hero-meta"><span class="chip">EGYPT</span><span class="chip ar">عربي + English</span><span class="chip">9:16 · HOOK · RHYTHM</span></div>
+<h1 aria-label="Stop the scroll">
+<span class="ln"><span>Stop</span></span>
+<span class="ln"><span>The</span></span>
+<span class="ln"><span>Scroll</span></span>
+</h1>
+<p class="hero-sub"><b>Video Editor &amp; Motion Designer</b> — reels for brands and clinics, cut on the beat and captioned word by word.</p>
+<div class="hero-cta">
+<a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLSctmMNP6kwrzu62RmZaN3POh_z0dvjQhfgfPcXHbsaY2eEPhQ/viewform" target="_blank" rel="noopener">Start a project <span class="arr">→</span></a>
+<a class="hero-note" href="#work">See the work frames ↓</a>
+</div>
+</div>
+<div class="hero-phone-wrap" id="heroPhone">
+<span class="badge hero-badge"><i></i>UI v2 · Figma</span>
+<div class="phone"><div class="screen">
+<div class="blob"></div>
+<span class="screen-tag tag-cap">CAPTIONS &amp; MOTION</span><span class="screen-tag tag-reels">REELS</span>
+<div class="cap-stage">
+<div class="cap-face ar" aria-hidden="true">ح</div>
+<p class="cap-line ar" id="heroCap">كابشن عربي بيتحرك كلمة كلمة</p>
+</div>
+<div class="hero-reels" aria-hidden="true"><div class="cut-word show">HOOK<small>HOOK · CUT · BEAT</small></div><div class="beatbars" data-hero-bars></div></div>
+<div class="screen-foot foot-reels"><div class="lbl">Reels</div><div class="sub">HOOK · CUT · BEAT</div></div>
+<div class="screen-foot foot-cap"><div class="lbl">Captions &amp; Motion</div><div class="sub ar">كابشن عربي وموشن — word by word</div></div>
+</div></div>
+<span class="chip hero-chip">9:16 · HOOK · RHYTHM</span>
+</div>
+</div>
+<div class="divider" aria-hidden="true"></div>
+</section>
+
+<section class="below" id="compare">
+<p class="kicker rv"><span class="pixels"><i></i><i></i><i></i></span>Raw vs Cut</p>
+<h2 class="rv d1">Same footage.<br>Different pulse.</h2>
+<p class="lede rv d2">Drag the handle. On the left, the raw take. On the right, the cut — rhythm, captions, colour, all working for the first three seconds.</p>
+<div class="compare glass rv d2">
+<div class="compare-stage" id="cmpStage" role="slider" aria-label="Before and after comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52" tabindex="0">
+<div class="cmp-layer cmp-raw">
+<span class="cmp-tag">RAW</span>
+<div class="cmp-wave" data-wave aria-hidden="true"></div>
+<div class="cmp-big">just<br>footage</div>
+<div class="cmp-cap ar">خام… لسه ما اتقصش</div>
+</div>
+<div class="cmp-layer cmp-cut">
+<span class="cmp-tag">CUT</span>
+<div class="cmp-wave" data-wave aria-hidden="true"></div>
+<div class="cmp-big">STOP THE<br>SCROLL</div>
+<div class="cmp-cap ar">ريل بيوقّف الإيد عن السكرول</div>
+</div>
+<div class="cmp-handle"><span class="cmp-knob">‹›</span></div>
+</div>
+<div class="compare-foot"><span><b>Drag</b> — or use ← → keys</span><span class="ar">الفرق مش في الكاميرا، الفرق في القص</span></div>
+</div>
+<div class="divider" aria-hidden="true"></div>
+</section>
+
+<section class="below" id="work">
+<p class="kicker rv"><span class="pixels"><i></i><i></i><i></i></span>Work frames</p>
+<h2 class="rv d1">Three frames.<br>One plays at a time.</h2>
+<p class="lede rv d2">Live demos of how the edit behaves — the cut, the caption, the grade. Tap any frame to play or pause it.</p>
+<div class="work-grid">
+
+<article class="work-card glass rv" data-demo="reels">
+<div class="phone"><div class="screen">
+<div class="blob"></div><div class="flash"></div>
+<span class="screen-tag">REELS</span><span class="tc">00:00.0</span>
+<div class="cut-word">HOOK<small class="ar">أول ٣ ثواني</small></div>
+<div class="beatbars" aria-hidden="true"></div>
+<span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+<span class="pause-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span>
+<div class="screen-foot"><div class="lbl">Reels</div><div class="sub">HOOK · CUT · BEAT</div><div class="progress"><i></i></div></div>
+<button class="tapzone" aria-label="Play or pause the Reels demo"></button>
+</div></div>
+<h3>Reels</h3><p class="ar-line ar">ريلز بإيقاع محسوب</p>
+<p>Every cut lands on the beat. The hook earns the next second, then the next.</p>
+</article>
+
+<article class="work-card glass rv d1" data-demo="captions">
+<div class="phone"><div class="screen">
+<div class="blob"></div>
+<span class="screen-tag">CAPTIONS</span><span class="tc">00:00.0</span>
+<div class="cap-stage">
+<div class="cap-face ar" aria-hidden="true">ح</div>
+<p class="cap-line ar" data-cap>الكابشن بيتلوّن كلمة كلمة مع الصوت</p>
+</div>
+<span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+<span class="pause-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span>
+<div class="hero-reels" aria-hidden="true"><div class="cut-word show">HOOK<small>HOOK · CUT · BEAT</small></div><div class="beatbars" data-hero-bars></div></div>
+<div class="screen-foot foot-reels"><div class="lbl">Reels</div><div class="sub">HOOK · CUT · BEAT</div></div>
+<div class="screen-foot foot-cap"><div class="lbl">Captions &amp; Motion</div><div class="sub ar">كلمة كلمة، مع الصوت</div><div class="progress"><i></i></div></div>
+<button class="tapzone" aria-label="Play or pause the Captions demo"></button>
+</div></div>
+<h3>Captions &amp; Motion</h3><p class="ar-line ar">كابشن عربي وموشن</p>
+<p>Arabic captions timed to the voice, coloured word by word so eyes never leave.</p>
+</article>
+
+<article class="work-card glass rv d2" data-demo="grading">
+<div class="phone"><div class="screen">
+<span class="screen-tag">GRADING</span><span class="tc">00:00.0</span>
+<div class="grade-stage" data-grade>
+<div class="grade-img raw"><div class="sun"></div><div class="hill"></div></div>
+<div class="grade-img graded grade-top"><div class="sun"></div><div class="hill"></div></div>
+<span class="grade-lbl" style="left:16px">RAW</span>
+<span class="grade-lbl" style="right:16px">GRADED</span>
+<div class="grade-line"></div>
+</div>
+<div class="sliders" aria-hidden="true">
+<div class="row"><span>EXP</span><div class="track"><div class="fill"></div><span class="knob"></span></div></div>
+<div class="row"><span>SAT</span><div class="track"><div class="fill"></div><span class="knob"></span></div></div>
+<div class="row"><span>TEMP</span><div class="track"><div class="fill"></div><span class="knob"></span></div></div>
+</div>
+<span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+<span class="pause-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span>
+<div class="screen-foot"><div class="lbl">Colour Grading</div><div class="sub">RAW → GRADED</div><div class="progress"><i></i></div></div>
+<button class="tapzone" aria-label="Play or pause the Grading demo"></button>
+</div></div>
+<h3>Colour Grading</h3><p class="ar-line ar">جراديينج يخدم المود</p>
+<p>Colour that serves the mood of the piece — skin stays honest, the scene gets its temperature.</p>
+</article>
+</div>
+<p class="work-note rv"><span class="pixels"><i></i><i></i><i></i><i></i></span>Work frames: one plays at a time, pauses offscreen.</p>
+<div class="divider" aria-hidden="true"></div>
+</section>
+
+<section class="below" id="services">
+<p class="kicker rv"><span class="pixels"><i></i><i></i><i></i></span>Services</p>
+<h2 class="rv d1">What I cut for you</h2>
+<div class="svc-grid">
+<article class="svc glass rv"><p class="num">01</p><h3>Reels</h3><p class="ar-line ar">ريلز بإيقاع محسوب</p>
+<p>Short-form edits for brands and clinics: a hook in the first seconds, cuts on the beat, an ending that loops back to the start.</p>
+<span class="pixels"><i></i><i></i><i></i><i></i><i></i></span></article>
+<article class="svc glass rv d1"><p class="num">02</p><h3>Captions &amp; Motion</h3><p class="ar-line ar">كابشن عربي وموشن</p>
+<p>Arabic and English captions animated word by word, with motion graphics that point at what matters — never decoration for its own sake.</p>
+<span class="pixels"><i></i><i></i><i></i><i></i><i></i></span></article>
+<article class="svc glass rv d2"><p class="num">03</p><h3>Colour Grading</h3><p class="ar-line ar">جراديينج يخدم المود</p>
+<p>A grade built around the mood: clean skin tones, controlled contrast, and a look that stays consistent across the whole series.</p>
+<span class="pixels"><i></i><i></i><i></i><i></i><i></i></span></article>
+</div>
+<div class="divider" aria-hidden="true"></div>
+</section>
+
+<section class="below" id="process">
+<p class="kicker rv"><span class="pixels"><i></i><i></i><i></i></span>Process</p>
+<h2 class="rv d1">From raw to reel</h2>
+<div class="steps">
+<article class="step glass rv"><div class="n">1</div><h3>Send the idea</h3><p class="ar-line ar">ابعتلي الخام والريفرنس</p><p>Your footage and a reference you like. That is enough to start.</p></article>
+<article class="step glass rv d1"><div class="n">2</div><h3>First cut</h3><p class="ar-line ar">نسخة أولى</p><p>Structure, rhythm and hook — you see the shape of the reel early.</p></article>
+<article class="step glass rv d2"><div class="n">3</div><h3>Polish</h3><p class="ar-line ar">نظبط التفاصيل</p><p>Captions, motion, sound and grade, tuned to your notes.</p></article>
+<article class="step glass rv d3"><div class="n">4</div><h3>Delivery</h3><p class="ar-line ar">تسليم نظيف</p><p>A clean export, ready to post — 9:16 and in the right spec.</p></article>
+</div>
+</section>
+
+<section class="below" style="padding-top:0">
+<div class="cta rv">
+<h2>Let’s stop<br>the scroll.</h2>
+<p class="ar-big ar">أنا حمزة، محرر فيديو بشتغل على ريلز للبراندات والعيادات. بسمع للفكرة وبرجّعها ريل بيوقّف الإيد عن السكرول.</p>
+<a class="pill" href="https://docs.google.com/forms/d/e/1FAIpQLSctmMNP6kwrzu62RmZaN3POh_z0dvjQhfgfPcXHbsaY2eEPhQ/viewform" target="_blank" rel="noopener">Start a project <span class="arr">→</span></a>
+<span class="pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+</div>
+</section>
+
+<footer>
+<span>ح Hamza — Video Editor &amp; Motion Designer · Egypt · <span class="ar">عربي + English</span></span>
+<span class="badge"><i></i>UI v2 · Designed in Figma</span>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+requestAnimationFrame(function(){document.body.classList.add("loaded");});
+document.querySelectorAll(".divider").forEach(function(d){
+  for(var i=0;i<14;i++){var s=document.createElement("i");s.style.transitionDelay=(i*45)+"ms";d.appendChild(s);}
+});
+var heights=[34,58,42,80,52,95,64,44,86,58,38,72,50,90,46,66,36,78,54,88,42,62,48,70];
+var hb=document.querySelector("[data-hero-bars]");
+if(hb){[30,62,45,88,55,100,70,48,82,58,38,74,52,92].forEach(function(h){var b=document.createElement("i");b.style.height=h+"%";hb.appendChild(b);});}
+document.querySelectorAll("[data-wave]").forEach(function(w){
+  heights.forEach(function(h){var b=document.createElement("i");b.style.height=h+"%";w.appendChild(b);});
+});
+function splitWords(el){
+  var words=el.textContent.trim().split(/\s+/);el.textContent="";
+  return words.map(function(w,i){
+    var s=document.createElement("span");s.className="w";s.textContent=w;
+    el.appendChild(s);if(i<words.length-1)el.appendChild(document.createTextNode(" "));
+    return s;
+  });
+}
+var heroWords=splitWords(document.getElementById("heroCap"));
+var revealIO=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");revealIO.unobserve(e.target);}});
+},{threshold:.15,rootMargin:"0px 0px 14% 0px"});
+document.querySelectorAll(".divider").forEach(function(el){revealIO.observe(el);});
+
+var heroPhone=document.getElementById("heroPhone"),heroTimer=null,heroIdx=0;
+function heroTick(){
+  heroWords.forEach(function(w,i){w.classList.toggle("hot",i===heroIdx);w.classList.toggle("done",i<heroIdx);});
+  heroIdx=(heroIdx+1)%(heroWords.length+2);
+  if(heroIdx===0)heroWords.forEach(function(w){w.classList.remove("hot","done");});
+}
+new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    heroPhone.classList.toggle("live",e.isIntersecting&&!reduced);
+    if(e.isIntersecting&&!reduced&&!heroTimer&&window.innerWidth>900){heroTick();heroTimer=setInterval(heroTick,420);}
+    if(!e.isIntersecting&&heroTimer){clearInterval(heroTimer);heroTimer=null;}
+  });
+},{threshold:.25}).observe(heroPhone);
+
+var stage=document.getElementById("cmpStage"),pos=52,dragging=false;
+function setPos(p){pos=Math.max(4,Math.min(96,p));stage.style.setProperty("--pos",pos+"%");stage.setAttribute("aria-valuenow",Math.round(pos));}
+function posFromEvent(e){var r=stage.getBoundingClientRect();return((e.clientX-r.left)/r.width)*100;}
+stage.addEventListener("pointerdown",function(e){dragging=true;try{stage.setPointerCapture(e.pointerId);}catch(_){}setPos(posFromEvent(e));});
+stage.addEventListener("pointermove",function(e){if(dragging)setPos(posFromEvent(e));},{passive:true});
+["pointerup","pointercancel"].forEach(function(t){stage.addEventListener(t,function(){dragging=false;});});
+stage.addEventListener("keydown",function(e){
+  if(e.key==="ArrowLeft"){setPos(pos-4);e.preventDefault();}
+  if(e.key==="ArrowRight"){setPos(pos+4);e.preventDefault();}
+});
+
+var LOOP=6000,demos=[],rafId=null;
+document.querySelectorAll("[data-demo]").forEach(function(card){
+  var d={card:card,kind:card.getAttribute("data-demo"),playing:false,userPaused:false,t:0,last:0,step:-1,beat:-1,
+    tc:card.querySelector(".tc"),prog:card.querySelector(".progress i")};
+  if(d.kind==="reels"){
+    d.word=card.querySelector(".cut-word");d.flash=card.querySelector(".flash");d.bars=[];
+    var bb=card.querySelector(".beatbars");
+    for(var i=0;i<14;i++){var b=document.createElement("i");bb.appendChild(b);d.bars.push(b);}
+    d.seq=[["HOOK","أول ٣ ثواني"],["CUT","قص على الإيقاع"],["BEAT","على النبضة"],["LOOP","ويرجع من الأول"]];
+  }
+  if(d.kind==="captions")d.words=splitWords(card.querySelector("[data-cap]"));
+  if(d.kind==="grading"){
+    d.stage=card.querySelector("[data-grade]");
+    d.fills=card.querySelectorAll(".sliders .fill");
+    d.knobs=card.querySelectorAll(".sliders .knob");
+  }
+  card.querySelector(".tapzone").addEventListener("click",function(){
+    if(d.playing){d.userPaused=true;pause(d);}else{d.userPaused=false;play(d);}
+  });
+  demos.push(d);
+});
+function fmt(ms){var s=ms/1000,m=Math.floor(s/60),sec=Math.floor(s%60),t=Math.floor((s%1)*10);
+  return(m<10?"0":"")+m+":"+(sec<10?"0":"")+sec+"."+t;}
+function render(d){
+  var p=(d.t%LOOP)/LOOP;
+  d.tc.textContent=fmt(d.t%LOOP);
+  d.prog.style.transform="scaleX("+p+")";
+  if(d.kind==="reels"){
+    var step=Math.floor(p*4);
+    if(step!==d.step){
+      d.step=step;
+      d.word.innerHTML=d.seq[step][0]+"<small class='ar'>"+d.seq[step][1]+"</small>";
+      d.word.classList.remove("show");void d.word.offsetWidth;d.word.classList.add("show");
+      d.flash.classList.remove("go");void d.flash.offsetWidth;d.flash.classList.add("go");
+    }
+    var beat=Math.floor(d.t/187);
+    if(beat!==d.beat){d.beat=beat;
+      d.bars.forEach(function(b,i){b.style.height=(22+Math.abs(Math.sin(beat*1.7+i*1.31))*72)+"%";});}
+  }
+  if(d.kind==="captions"){
+    var n=d.words.length,idx=Math.floor(p*(n+2));
+    if(idx!==d.step){d.step=idx;
+      d.words.forEach(function(w,i){w.classList.toggle("hot",i===idx);w.classList.toggle("done",i<idx);});}
+  }
+  if(d.kind==="grading"){
+    d.stage.style.setProperty("--wipe",(50+Math.sin(p*Math.PI*2)*38)+"%");
+    var vals=[.35+.45*p,.25+.6*Math.abs(Math.sin(p*Math.PI)),.7-.4*p];
+    d.fills.forEach(function(f,i){f.style.transform="scaleX("+vals[i]+")";});
+    d.knobs.forEach(function(k,i){k.style.left=(vals[i]*100)+"%";});
+  }
+}
+function frame(now){
+  rafId=null;
+  var active=null;
+  demos.forEach(function(d){if(d.playing)active=d;});
+  if(!active)return;
+  if(active.last)active.t+=Math.min(now-active.last,100);
+  active.last=now;render(active);
+  rafId=requestAnimationFrame(frame);
+}
+function play(d){
+  demos.forEach(function(o){if(o!==d&&o.playing)pause(o);});
+  d.playing=true;d.last=0;d.card.classList.add("playing");
+  if(reduced){d.t=LOOP*0.45;d.step=-1;render(d);return;}
+  if(!rafId)rafId=requestAnimationFrame(frame);
+}
+function pause(d){d.playing=false;d.last=0;d.card.classList.remove("playing");}
+var demoIO=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    var d=null;
+    demos.forEach(function(x){if(x.card===e.target)d=x;});
+    if(!d)return;
+    if(e.isIntersecting){
+      if(!demos.some(function(x){return x.playing;})&&!d.userPaused)play(d);
+    }else if(d.playing)pause(d);
+  });
+},{threshold:.45});
+demos.forEach(function(d){demoIO.observe(d.card);render(d);});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden)demos.forEach(function(d){if(d.playing)pause(d);});
+});
+})();
+</script>
+</body>
+</html>
